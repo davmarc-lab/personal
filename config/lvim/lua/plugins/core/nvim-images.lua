@@ -12,12 +12,14 @@ return {
         filetypes = {
             tex = {
                 relative_template_path = false,
-                template = [[    \includegraphics[width=.8$CURSOR\textwidth]{$FILE_PATH}
+                template = [[\begin{cimage}
+    \includegraphics[width=.8$CURSOR\textwidth]{$FILE_PATH}
     \caption{}\label{fig:$LABEL}
+\end{cimage}
 ]],
                 formats = { "jpeg", "jpg", "png", "pdf" },
             },
-        }
+        },
     },
     keys = {
         { "<leader>pa", "<cmd>PasteImage<cr>", desc = "[P]aste [a]sset from system clipboard" },
@@ -47,7 +49,7 @@ return {
                     end,
                 })
             end,
-            desc = "[P]ick [i]mage from files"
+            desc = "[P]ick [i]mage from files",
         },
     },
 }
